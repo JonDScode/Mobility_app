@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b41063f44e6177d59555d87acc3546e4 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    
+        <h3 style="position:fixed; top:10px; left:50%; transform:translateX(-50%);
+                   z-index:9999; background:white; padding:6px 14px;
+                   border-radius:8px; box-shadow:2px 2px 6px rgba(0,0,0,.3);
+                   font-family:sans-serif;">Flujos hacia Sevilla — Laborable (2022-01-03)</h3>
+    
+    
+            <div class="folium-map" id="map_b41063f44e6177d59555d87acc3546e4" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b41063f44e6177d59555d87acc3546e4 = L.map(
+                "map_b41063f44e6177d59555d87acc3546e4",
+                {
+                    center: [37.39221129928758, -5.95649971076706],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_31bec7c3bb21d8769044583dc37f8ca0 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_31bec7c3bb21d8769044583dc37f8ca0.addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            var tile_layer_daaedaac955dd34208f534ed2c0ae7c6 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_ae49b8403c3325dd73edbc60668bff7b = new L.Control.MiniMap(
+                tile_layer_daaedaac955dd34208f534ed2c0ae7c6,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": false,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_b41063f44e6177d59555d87acc3546e4.addControl(mini_map_ae49b8403c3325dd73edbc60668bff7b);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            var poly_line_5742684cc02d388e9c1c28a803ac01e7 = L.polyline(
+                [[37.25684621102639, -5.962516551323523], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 8.0}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_5742684cc02d388e9c1c28a803ac01e7.bindTooltip(
+                `<div>
+                     <b>41038</b> → Sevilla<br>Viajes: 52,153,000
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_345b703b202cd389183faa67bb2c499a = L.circleMarker(
+                [37.25684621102639, -5.962516551323523],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_345b703b202cd389183faa67bb2c499a.bindTooltip(
+                `<div>
+                     41038: 52,153,000 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c7035a171a44fab11b87a0ec9649a312 = L.polyline(
+                [[37.290163956920274, -5.806427990497272], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8146527620654613, "smoothFactor": 1.0, "stroke": true, "weight": 6.805138668916458}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_c7035a171a44fab11b87a0ec9649a312.bindTooltip(
+                `<div>
+                     <b>41004</b> → Sevilla<br>Viajes: 43,250,771
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4d6fa67c30f1b9b3f347db02e03eaea = L.circleMarker(
+                [37.290163956920274, -5.806427990497272],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.975833144785536, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_f4d6fa67c30f1b9b3f347db02e03eaea.bindTooltip(
+                `<div>
+                     41004: 43,250,771 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_33dadef833d87369cb600f48a78a96a1 = L.polyline(
+                [[37.46998329951014, -5.896278979366983], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6185057427185396, "smoothFactor": 1.0, "stroke": true, "weight": 4.059080398059555}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_33dadef833d87369cb600f48a78a96a1.bindTooltip(
+                `<div>
+                     <b>41081</b> → Sevilla<br>Viajes: 22,791,460
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e0809874132a20760c137134aadf3bf = L.circleMarker(
+                [37.46998329951014, -5.896278979366983],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.622068912622476, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_8e0809874132a20760c137134aadf3bf.bindTooltip(
+                `<div>
+                     41081: 22,791,460 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0e05350385fb283cb37c2843b3e2d6b9 = L.polyline(
+                [[37.4006653104901, -6.034482102326462], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.6096341629436466, "smoothFactor": 1.0, "stroke": true, "weight": 3.934878281211052}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_0e05350385fb283cb37c2843b3e2d6b9.bindTooltip(
+                `<div>
+                     <b>41021</b> → Sevilla<br>Viajes: 21,866,101
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2463a5660c88ccc74004089d60c54bde = L.circleMarker(
+                [37.4006653104901, -6.034482102326462],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.515609955323759, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_2463a5660c88ccc74004089d60c54bde.bindTooltip(
+                `<div>
+                     41021: 21,866,101 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_628ab800e97e7bf0abbed49bb1817168 = L.polyline(
+                [[37.338582048460566, -6.067403184372949], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5454055567273215, "smoothFactor": 1.0, "stroke": true, "weight": 3.0356777941825013}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_628ab800e97e7bf0abbed49bb1817168.bindTooltip(
+                `<div>
+                     <b>41059</b> → Sevilla<br>Viajes: 15,166,672
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3a84dd340cbed29c89a58316aefe501 = L.circleMarker(
+                [37.338582048460566, -6.067403184372949],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.744866680727858, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_b3a84dd340cbed29c89a58316aefe501.bindTooltip(
+                `<div>
+                     41059: 15,166,672 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_6641e245f953dc3cbdf96a320dc3cfa1 = L.polyline(
+                [[37.362692498999294, -6.030986619710193], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5151026211339712, "smoothFactor": 1.0, "stroke": true, "weight": 2.6114366958755966}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_6641e245f953dc3cbdf96a320dc3cfa1.bindTooltip(
+                `<div>
+                     <b>41086</b> → Sevilla<br>Viajes: 12,005,894
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b1a4188ea79849120b3ed7027d785f0 = L.circleMarker(
+                [37.362692498999294, -6.030986619710193],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.381231453607654, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_1b1a4188ea79849120b3ed7027d785f0.bindTooltip(
+                `<div>
+                     41086: 12,005,894 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_574bc37b61d98d97c1cf4d38906ef77f = L.polyline(
+                [[37.37201350657356, -6.047232068737445], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5101138477172934, "smoothFactor": 1.0, "stroke": true, "weight": 2.541593868042107}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_574bc37b61d98d97c1cf4d38906ef77f.bindTooltip(
+                `<div>
+                     <b>41093</b> → Sevilla<br>Viajes: 11,485,535
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_da805a9bd95633ccc40a0e1a202ba48e = L.circleMarker(
+                [37.37201350657356, -6.047232068737445],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.3213661726075205, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_da805a9bd95633ccc40a0e1a202ba48e.bindTooltip(
+                `<div>
+                     41093: 11,485,535 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0cc992e7ce2a68fa08d6fdbc99bf5c46 = L.polyline(
+                [[37.456842781410565, -5.631310882527926], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.4729369739037064, "smoothFactor": 1.0, "stroke": true, "weight": 2.0211176346518895}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_0cc992e7ce2a68fa08d6fdbc99bf5c46.bindTooltip(
+                `<div>
+                     <b>41024</b> → Sevilla<br>Viajes: 7,607,764
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e2cc0dacdda1d40ecf34920cf1ea54f = L.circleMarker(
+                [37.456842781410565, -5.631310882527926],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.875243686844477, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_9e2cc0dacdda1d40ecf34920cf1ea54f.bindTooltip(
+                `<div>
+                     41024: 7,607,764 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c4d23c265ee9c8ba029006695be1edf0 = L.polyline(
+                [[37.4724449179233, -6.015723408421704], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.4629668091960194, "smoothFactor": 1.0, "stroke": true, "weight": 1.8815353287442718}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_c4d23c265ee9c8ba029006695be1edf0.bindTooltip(
+                `<div>
+                     <b>41007</b> → Sevilla<br>Viajes: 6,567,816
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6577d2e36613372fcb7402c69429fef5 = L.circleMarker(
+                [37.4724449179233, -6.015723408421704],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.755601710352233, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_6577d2e36613372fcb7402c69429fef5.bindTooltip(
+                `<div>
+                     41007: 6,567,816 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_8c5bb683a0dbbf1d6b8f4bdbdd233664 = L.polyline(
+                [[37.385942932171474, -6.055857881430378], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.4575977508484651, "smoothFactor": 1.0, "stroke": true, "weight": 1.8063685118785113}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_8c5bb683a0dbbf1d6b8f4bdbdd233664.bindTooltip(
+                `<div>
+                     <b>41029</b> → Sevilla<br>Viajes: 6,007,791
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5b4a7d2fd74121d6ea7587c08aed38a2 = L.circleMarker(
+                [37.385942932171474, -6.055857881430378],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.691173010181581, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_5b4a7d2fd74121d6ea7587c08aed38a2.bindTooltip(
+                `<div>
+                     41029: 6,007,791 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_97bd56dbdf6a34e5577401a04bf6378c = L.polyline(
+                [[37.247229365573595, -6.035212055011725], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.4566286311429832, "smoothFactor": 1.0, "stroke": true, "weight": 1.792800836001764}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_97bd56dbdf6a34e5577401a04bf6378c.bindTooltip(
+                `<div>
+                     <b>41034</b> → Sevilla<br>Viajes: 5,906,706
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_578b1f55bb693c36e59dcda02f309e7c = L.circleMarker(
+                [37.247229365573595, -6.035212055011725],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.679543573715797, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_578b1f55bb693c36e59dcda02f309e7c.bindTooltip(
+                `<div>
+                     41034: 5,906,706 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_32b4fa056b0b2320aff072b7b54b490c = L.polyline(
+                [[37.08047356194319, -5.794449272893191], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.45375377255383204, "smoothFactor": 1.0, "stroke": true, "weight": 1.7525528157536479}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_32b4fa056b0b2320aff072b7b54b490c.bindTooltip(
+                `<div>
+                     <b>41095</b> → Sevilla<br>Viajes: 5,606,841
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7be1cb57b1c0243c6f54d837a3de702e = L.circleMarker(
+                [37.08047356194319, -5.794449272893191],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.6450452706459835, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_7be1cb57b1c0243c6f54d837a3de702e.bindTooltip(
+                `<div>
+                     41095: 5,606,841 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_b9827af28562b6727d1f7489fd6962c7 = L.polyline(
+                [[37.36378482550407, -6.083431120513988], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.4533392901654747, "smoothFactor": 1.0, "stroke": true, "weight": 1.7467500623166452}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_b9827af28562b6727d1f7489fd6962c7.bindTooltip(
+                `<div>
+                     <b>41017</b> → Sevilla<br>Viajes: 5,563,608
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e813ab17d742043d45cc1d30cf95c902 = L.circleMarker(
+                [37.36378482550407, -6.083431120513988],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.640071481985696, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_e813ab17d742043d45cc1d30cf95c902.bindTooltip(
+                `<div>
+                     41017: 5,563,608 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9c4b2f33e51db6e5d099664ca3fe1fe0 = L.polyline(
+                [[37.38656581835371, -6.076952279112867], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.4429215768987403, "smoothFactor": 1.0, "stroke": true, "weight": 1.6009020765823634}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_9c4b2f33e51db6e5d099664ca3fe1fe0.bindTooltip(
+                `<div>
+                     <b>41047</b> → Sevilla<br>Viajes: 4,476,978
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a8a060b30e08a2f007a48a305ca1a254 = L.circleMarker(
+                [37.38656581835371, -6.076952279112867],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.515058922784883, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_a8a060b30e08a2f007a48a305ca1a254.bindTooltip(
+                `<div>
+                     41047: 4,476,978 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_670e93f17a8106bc22a4558b12098282 = L.polyline(
+                [[37.15024847077225, -5.921097011489743], [37.39221129928758, -5.95649971076706]],
+                {"bubblingMouseEvents": true, "color": "#E05A2B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#E05A2B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.442626339807873, "smoothFactor": 1.0, "stroke": true, "weight": 1.5967687573102218}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            poly_line_670e93f17a8106bc22a4558b12098282.bindTooltip(
+                `<div>
+                     <b>41069</b> → Sevilla<br>Viajes: 4,446,183
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_384dc2d96771d16bb10cf307bdb5d41e = L.circleMarker(
+                [37.15024847077225, -5.921097011489743],
+                {"bubblingMouseEvents": true, "color": "#2B7BE0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2B7BE0", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.511516077694476, "stroke": true, "weight": 3}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            circle_marker_384dc2d96771d16bb10cf307bdb5d41e.bindTooltip(
+                `<div>
+                     41069: 4,446,183 viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ee809bfeb154bdca0485536679b972ae = L.marker(
+                [37.39221129928758, -5.95649971076706],
+                {
+}
+            ).addTo(map_b41063f44e6177d59555d87acc3546e4);
+        
+    
+            var icon_80eefaf01743bf0ba2fa2875a9e4d1cc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_ee809bfeb154bdca0485536679b972ae.bindTooltip(
+                `<div>
+                     Capital: Sevilla
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ee809bfeb154bdca0485536679b972ae.setIcon(icon_80eefaf01743bf0ba2fa2875a9e4d1cc);
+            
+</script>
+</html>

@@ -1,0 +1,16 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "▶ Ejecutar pipeline completo",
+			"type": "shell",
+			"command": "C:/Users/Administrator/Documents/Projects/demo_mobility/.venv/Scripts/python.exe",
+			"args": [
+				"app.py"
+			],
+			"group": "build",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
